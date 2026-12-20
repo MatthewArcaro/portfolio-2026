@@ -1,148 +1,119 @@
-import { GraduationCap, Award, BookOpen, Languages, ShieldCheck, Briefcase } from "lucide-react";
-import Navbar from "../components/Navbar";
+import { GraduationCap, Briefcase, Wrench, Trophy, Languages } from "lucide-react";
+import Link from "next/link";
+import PageHeader from "../components/PageHeader";
+import { education, experience, skills } from "@/data/profile";
+
+const description =
+  "Experience, education, and security skills of Matthew Arcaro: Altice USA security assessments, Hofstra CS & Cybersecurity, and incoming Georgia Tech M.S. in Cybersecurity.";
+
+export const metadata = {
+  title: "About",
+  description,
+  openGraph: { title: "About | Matthew Arcaro", description, url: "/about" },
+};
+
+function SectionTitle({ id, icon: Icon, children }) {
+  return (
+    <h2 id={id} className="flex items-center gap-3 text-2xl lg:text-3xl font-bold text-white mb-6 scroll-mt-24">
+      <Icon className="w-6 h-6 text-[#00BFFF]" aria-hidden="true" />
+      {children}
+    </h2>
+  );
+}
 
 export default function About() {
   return (
-    <div className="bg-[#0A0A0A] min-h-screen text-[#F0EEE9]">
-      <Navbar />
-      
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="relative text-4xl sm:text-5xl lg:text-6xl font-bold max-w-4xl mx-auto tracking-tight leading-tight select-none">
-              <span className="absolute inset-0 blur-3xl bg-[#00BFFF]/5 animate-pulse -z-10"></span>
+    <div className="pt-32 pb-20 bg-[#0A0A0A] min-h-screen text-[#F0EEE9]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <PageHeader title="About" />
 
-              <div className="flex items-center justify-center">
-                <div className="relative inline-block">
-                  <div className="inline-flex items-center">
-                    <div className="terminal-text-container">
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00BFFF] via-[#F0EEE9] to-[#00BFFF] bg-[length:200%_auto] animate-shimmer">
-                        About
-                      </span>
-                    </div>
-                  </div>
-                  <span className="terminal-cursor"></span>
-                </div>
-              </div>
-            </h1>
-        </div>
-
-        {/* Banner Image */}
-        <div className="relative mb-12">
-          <div className="aspect-[10/1] rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900/50">
-            <img
-              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000"
-              alt="Matthew Arcaro Coding"
-              className="w-full h-full object-cover opacity-80"
-            />
-          </div>
-          <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-[#00BFFF] to-[#00F5D4] rounded-2xl -z-10 blur-2xl opacity-20"></div>
-        </div>
-
-        {/* Profile Info */}
-        <div className="space-y-6 mb-12">
-          <div className="space-y-4">
-            <h2 className="text-2xl lg:text-3xl font-bold text-white">Matthew Arcaro</h2>
-            <p className="text-[#F0EEE9]/70 leading-relaxed text-base lg:text-lg max-w-4xl">
-              I am a Computer Science & Cybersecurity student at Hofstra University. 
-              I love building systems just as much as I love breaking them. Tech has always been a passion of mine for as long as I can remember. 
-            </p>
-            <p className="text-[#F0EEE9]/70 leading-relaxed text-base max-w-4xl">
-              Outside the classroom, I am an entrepreneur. Co-founding Dump Happens taught me how to utilize my tech skills to scale a business from the ground up.
-            </p>
-          </div>
-
-          {/* Bilingual Tag */}
+        {/* Intro */}
+        <section className="mb-16 space-y-4 max-w-4xl">
+          <p className="text-[#F0EEE9]/80 leading-relaxed text-base lg:text-lg">
+            II&apos;m a Computer Science and Cybersecurity graduate of Hofstra University (cum laude) startingapos;m completing a B.S. in Computer Science and a B.S. in Cybersecurity at Hofstra University (cum laude, December 2026) and starting an M.S. in
+            Cybersecurity at Georgia Tech in January 2027. I like building systems as much as breaking them: from
+            security assessments at Altice USA to an AI-agent policy layer, a packet analyzer on PyPI, and an SSH honeypot.
+          </p>
+          <p className="text-[#F0EEE9]/70 leading-relaxed">
+            I also co-founded Dump Happens, a local service business, and built its website.
+          </p>
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-lg">
-            <Languages className="w-5 h-5 text-[#00BFFF]" />
+            <Languages className="w-5 h-5 text-[#00BFFF]" aria-hidden="true" />
             <span className="text-sm">Bilingual (English/Spanish)</span>
           </div>
-        </div>
+        </section>
 
-        {/* Work Experience Card */}
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 lg:p-6 space-y-4 mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <Briefcase className="w-5 h-5 text-[#00F5D4]" />
-            <h3 className="text-lg font-bold text-white">Work Experience</h3>
-          </div>
+        {/* Experience */}
+        <section aria-labelledby="experience" className="mb-16">
+          <SectionTitle id="experience" icon={Briefcase}>Experience</SectionTitle>
+          <ol className="space-y-6">
+            {experience.map((job) => (
+              <li key={job.org} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 lg:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+                  <h3 className="text-lg font-semibold text-white">
+                    {job.title} <span className="text-[#00BFFF]">· {job.org}</span>
+                  </h3>
+                  <p className="text-sm font-mono text-zinc-400">{job.dates}</p>
+                </div>
+                <ul className="list-disc pl-5 space-y-1 text-sm text-[#F0EEE9]/70 leading-relaxed">
+                  {job.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          {/* Altice USA */}
-          <div className="border-l-2 border-[#00BFFF] pl-4 py-1">
-            <h4 className="text-white font-semibold">Full Stack Software Engineering Intern</h4>
-            <p className="text-sm text-[#00BFFF]">Altice USA</p>
-            <p className="text-xs text-zinc-500 mb-2">January 2025 - Summer 2025</p>
-            <p className="text-sm text-zinc-400 leading-relaxed">
-              Collaborated on large-scale web applications, contributing to both frontend UI components and backend API logic to enhance telecommunications management systems.
-            </p>
-          </div>
-
-          {/* Python Tutor */}
-          <div className="border-l-2 border-zinc-700 pl-4 py-1">
-            <h4 className="text-white font-semibold">Python Tutor</h4>
-            <p className="text-sm text-[#00F5D4]">Hofstra University</p>
-            <p className="text-sm text-zinc-400 leading-relaxed">
-              Guided students through complex data structures and algorithmic concepts, simplifying Python fundamentals to improve student success rates in foundational CS courses.
-            </p>
-          </div>
-        </div>
-
-        {/* Education & Achievements */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-12">
-          {/* Education */}
-          <div className="bg-[#1A1A1A]/40 border border-zinc-800 rounded-xl p-6 lg:p-8">
-            <div className="flex items-center gap-3 mb-6">
-              <GraduationCap className="w-6 h-6 text-[#00BFFF]" />
-              <h2 className="text-xl lg:text-2xl font-bold text-white">Education</h2>
-            </div>
-            <h3 className="text-lg lg:text-xl text-[#F0EEE9] font-semibold">B.S. in Computer Science & Cybersecurity</h3>
-            <p className="text-[#00BFFF] mb-2 font-medium">Hofstra University</p>
-            <p className="text-[#F0EEE9]/60 text-sm mb-4">GPA: 3.64</p>
-            <div className="flex flex-wrap gap-2">
-              {["Data Structures", "Network Security", "Ethical Hacking", "Operating Systems"].map(course => (
-                <span key={course} className="px-2 py-1 bg-zinc-900 rounded border border-zinc-800 text-xs text-zinc-400">
-                  {course}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Amazon CTF */}
-          <div className="bg-[#1A1A1A]/40 border border-zinc-800 rounded-xl p-6 lg:p-8 relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-              <ShieldCheck className="w-24 h-24 text-[#00BFFF]" />
-            </div>
-            <div className="flex items-center gap-3 mb-6">
-              <Award className="w-6 h-6 text-[#00BFFF]" />
-              <h2 className="text-xl lg:text-2xl font-bold text-white">Key Achievement</h2>
-            </div>
-            <h3 className="text-lg lg:text-xl text-[#F0EEE9] font-semibold">Amazon CTF Top 10 Finalist</h3>
-            <p className="text-[#00BFFF] mb-2 font-medium">Hofstra University Competition</p>
-            <p className="text-[#F0EEE9]/70 leading-relaxed text-sm lg:text-base">
-              Placed in the top 10 solving complex challenges in reverse engineering, 
-              cryptography, and SQL injections in an Amazon-sponsored Capture The Flag event.
-            </p>
-          </div>
-        </div>
-
-        {/* Professional Interests */}
-        <div>
-          <div className="flex items-center gap-3 mb-6 lg:mb-8">
-            <BookOpen className="w-6 h-6 text-[#00BFFF]" />
-            <h2 className="text-xl lg:text-2xl font-bold text-white">Professional Interests</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-            {[
-              { title: "Ethical Hacking", desc: "Performing controlled penetration tests to identify vulnerabilities." },
-              { title: "Full Stack Dev", desc: "Building scalable web apps using Next.js, Node, and PostgreSQL." },
-              { title: "IoT Security", desc: "Securing edge devices and home automation systems like ROBI." }
-            ].map((item, i) => (
-              <div key={i} className="p-5 lg:p-6 bg-zinc-900/30 border border-zinc-800 rounded-xl hover:border-zinc-700 transition-colors">
-                <h3 className="text-[#F0EEE9] font-semibold mb-2 text-base lg:text-lg">{item.title}</h3>
-                <p className="text-sm text-[#F0EEE9]/60 leading-relaxed">{item.desc}</p>
+        {/* Education + Achievement */}
+        <section aria-labelledby="education" className="mb-16">
+          <SectionTitle id="education" icon={GraduationCap}>Education</SectionTitle>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {education.map((ed) => (
+              <div key={ed.school} className="bg-[#1A1A1A]/40 border border-zinc-800 rounded-xl p-6">
+                <h3 className="text-lg font-semibold text-white">{ed.degree}</h3>
+                <p className="text-[#00BFFF] font-medium">{ed.school}</p>
+                <p className="text-sm font-mono text-zinc-400 mt-1">{ed.dates}</p>
+                {ed.notes.length > 0 && <p className="text-sm text-[#F0EEE9]/70 mt-3">{ed.notes.join(" · ")}</p>}
               </div>
             ))}
           </div>
-        </div>
+          <div className="mt-6 bg-[#1A1A1A]/40 border border-[#00F5D4]/40 rounded-xl p-6 flex items-start gap-4">
+            <Trophy className="w-6 h-6 text-[#00F5D4] shrink-0" aria-hidden="true" />
+            <div>
+              <h3 className="text-lg font-semibold text-white">1st of 35 teams, Amazon-sponsored CTF</h3>
+              <p className="text-sm text-[#F0EEE9]/70 mt-1">
+                Oct 2026 · Reverse engineering, binary exploitation, and web security using Ghidra, GDB, and Burp Suite.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Skills (merged from former /Cyber page) */}
+        <section aria-labelledby="skills">
+          <SectionTitle id="skills" icon={Wrench}>Skills</SectionTitle>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {skills.map((group) => (
+              <div key={group.title} className="bg-zinc-900/30 border border-zinc-800 rounded-xl p-5">
+                <h3 className="text-sm font-mono text-[#00F5D4] uppercase tracking-wider mb-3">{group.title}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li key={item} className="px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-md text-xs font-mono text-[#F0EEE9]/80">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-zinc-400">
+            See these skills applied in my{" "}
+            <Link href="/projects" className="text-[#00BFFF] hover:text-[#00F5D4] underline underline-offset-4 rounded focus-visible:outline-2 focus-visible:outline-[#00BFFF]">
+              projects
+            </Link>
+            .
+          </p>
+        </section>
       </div>
     </div>
   );
